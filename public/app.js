@@ -97,7 +97,7 @@
       '<div class="hero__top"><span class="pill pill--type" data-type="' + type + '">' + esc(s.title || F.typeLabel(s.type)) + '</span>' +
       '<span class="hero__when' + (run ? ' is-done' : '') + '">' + (run ? I('check', { size: 16 }) : '') + esc(when) + '</span></div>' +
       '<div class="hero__body"><div class="hero__dist"><span class="num">' + dist + '</span><span class="unit">km</span></div><div class="hero__stats">' + stats + '</div></div>' +
-      '<p class="hero__note">' + note + '</p>' +
+      '<p class="hero__note" data-act="expand-note" role="button" tabindex="0" aria-expanded="false">' + note + '</p>' +
       (rest && canMoveToday(s) ? '<button class="btn btn--ghost btn--block hero-move" data-move="' + s.id + '" data-to="' + t + '">' + I('run', { size: 22 }) + 'Run it today instead</button>' : '') +
       '</article>';
   }
@@ -110,7 +110,7 @@
       '<div class="weekcard__gauge">' + UI.arcGauge({ pct: wp.pct, value: wp.pct + '%' }) + '</div>' +
       '<div class="weekcard__text"><span class="label">This week</span>' +
       '<div class="weekcard__km"><span class="num">' + F.km(wp.done_km) + '</span><span class="weekcard__of">/ ' + F.km(wp.planned_km) + ' km</span></div>' +
-      '<small>Week ' + cw.n + ' · ' + esc(cw.phase) + ' · ' + (left ? left + (left === 1 ? ' run' : ' runs') + ' to go' : 'all done') + '</small></div></section>';
+      '<small>Week ' + cw.n + ' · ' + esc(cw.phase) + '</small><small class="weekcard__left">' + (left ? left + (left === 1 ? ' run' : ' runs') + ' left' : 'All runs done') + '</small></div></section>';
   }
 
   function dayTitle() {
@@ -256,7 +256,7 @@
       stat(sm.streak.current, '', 'Current streak') + stat(sm.streak.best, '', 'Best streak') + stat(sm.total_runs, '', 'Runs logged') +
       '</div></div>';
 
-    const weekly = '<div class="card"><div class="row row--between" style="align-items:flex-end"><div><span class="label">Your week</span><div class="num num--sm" style="margin-top:6px">' + (w ? esc(F.dateShort(w.start) + ' – ' + F.dateShort(F.addDays(w.start, 6))) : '') + '</div></div>' +
+    const weekly = '<div class="card"><div class="row row--between weekly-head" style="align-items:flex-end"><div><span class="label">Your week</span><div class="num num--sm" style="margin-top:6px">' + (w ? esc(F.dateShort(w.start) + ' – ' + F.dateShort(F.addDays(w.start, 6))) : '') + '</div></div>' +
       '<span class="num num--lg">' + F.km(sm.week_progress.done_km) + '<span class="num__unit">km</span></span></div>' +
       UI.weekBars({ step: 5, items: span.map((x) => ({ label: x.n === cw ? 'NOW' : 'W' + x.n, value: x.n > cw ? null : Math.round(x.km), plan: Math.round(x.plan), state: x.n === cw ? 'current' : 'done' })), ariaLabel: 'Weekly kilometres, done versus planned' }) + '</div>';
 

@@ -149,3 +149,31 @@
 .setup-sec { margin-top: var(--sp-3); }
 #ov-setup .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 #ov-setup .field-row .field__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== Overflow fixes (narrow phones, larger text) ===== */
+.weekcard { gap: var(--sp-3); padding-right: var(--sp-4); }
+.weekcard__gauge { width: clamp(112px, 34vw, 148px); }
+.weekcard__text { flex: 1 1 auto; gap: 4px; }
+.weekcard__km { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
+.weekcard__km .num { font-size: clamp(30px, 9.5vw, 40px); }
+.weekcard__of { font-size: clamp(14px, 4.2vw, 17px); }
+.weekcard__text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.weekcard__left { color: var(--ink-2) !important; font-weight: 600 !important; }
+
+.hero__body { gap: var(--sp-3); }
+.hero__dist { flex: 0 1 auto; min-width: 0; }
+.hero__dist .num { font-size: clamp(56px, 18vw, 76px); }
+.hero__dist .unit { font-size: clamp(18px, 5.5vw, 22px); }
+.hero__stats { flex: 0 1 auto; min-width: 0; }
+.hstat .num { font-size: clamp(18px, 5.6vw, 22px); white-space: nowrap; }
+.hstat small { white-space: nowrap; }
+.hero__note { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; text-wrap: pretty; }
+.hero__note.is-open { display: block; -webkit-line-clamp: unset; }
+.cnote__text, .hint, .sheet__sub { text-wrap: pretty; }
+
+.weekly-head { flex-wrap: wrap; gap: 8px 12px; }
+.weekly-head > div { min-width: 0; }
+.weekly-head .num--lg { font-size: clamp(36px, 11vw, var(--fs-num-lg)); }
+.row--between > .num--lg { white-space: nowrap; }
+.weekly-head + .wbars { margin-top: var(--sp-5); }
+.input--time { text-align: left; padding: 0 16px; font-family: inherit; font-weight: inherit; font-size: inherit; }
