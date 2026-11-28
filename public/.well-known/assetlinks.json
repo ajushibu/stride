@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ajushibu.stride",
+      "sha256_cert_fingerprints": ["07:12:18:5C:A0:08:28:DC:BD:30:71:D8:E7:C0:B5:68:7C:9F:1F:E0:31:BA:43:83:A6:9F:25:34:F4:A3:A9:E2"]
+    }
+  }
+]
